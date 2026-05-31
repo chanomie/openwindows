@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Windows.Toggle Authorization</title>
+    <style>
+        body { 
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; 
+            line-height: 1.6; 
+            max-width: 600px; 
+            margin: 40px auto; 
+            padding: 20px; 
+            background-color: #f4f7f9; 
+            color: #333; 
+        }
+        .container { 
+            background: white; 
+            padding: 30px; 
+            border-radius: 8px; 
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1); 
+            text-align: center;
+        }
+        h1 { color: #007aff; margin-top: 0; }
+        .code-box { 
+            background: #eef2f6; 
+            padding: 15px; 
+            border-radius: 4px; 
+            font-family: monospace; 
+            font-size: 1.2em; 
+            border: 1px solid #d1d9e0; 
+            margin: 20px 0; 
+            word-break: break-all; 
+        }
+        .instruction { font-weight: bold; color: #555; }
+        .footer { margin-top: 30px; font-size: 0.8em; color: #666; }
+        .copy-btn {
+            background-color: #007aff;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1em;
+            margin-bottom: 20px;
+        }
+        .copy-btn:hover { background-color: #0056b3; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Authorization Successful</h1>
+        <p>Please copy the code below and paste it back into your terminal to complete the setup.</p>
+        <div id="code" class="code-box">Searching for code...</div>
+        <button id="copyBtn" class="copy-btn">Copy Code</button>
+        <p class="instruction">Next Step:</p>
+        <p>Return to your terminal where you ran the <code>--setup</code> command and paste this code.</p>
+    </div>
+    <div class="footer">
+        Windows.Toggle v2 - Secure OAuth Redirect
+    </div>
+    <script>
+        const urlParams = new URLSearchParams(window.location.search);
+        const code = urlParams.get('code');
+        const codeElement = document.getElementById('code');
+        const copyBtn = document.getElementById('copyBtn');
+
+        if (code) {
+            codeElement.innerText = code;
+        } else {
+            codeElement.innerText = "Code not found in URL.";
+            codeElement.style.color = "red";
+            copyBtn.style.display = "none";
+        }
+
+        copyBtn.addEventListener('click', () => {
+            navigator.clipboard.writeText(code).then(() => {
+                copyBtn.innerText = "Copied!";
+                setTimeout(() => { copyBtn.innerText = "Copy Code"; }, 2000);
+            });
+        });
+    </script>
+</body>
+</html>

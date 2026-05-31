@@ -105,7 +105,7 @@ def setup():
     print("To get your NetAtmo credentials:")
     print("1. Go to https://dev.netatmo.com/ and log in.")
     print("2. Click 'My apps' -> 'Create an app'.")
-    print("3. Set the 'Redirect URI' to: https://localhost (it won't actually be used but is required).")
+    print("3. Set the 'Redirect URI' to: https://chanomie.github.io/openwindows/")
     print("4. Your 'Client id' and 'Client secret' will be displayed there.\n")
     
     client_id = input("NetAtmo Client ID: ")
@@ -124,7 +124,7 @@ def setup():
     auth_url = (
         f"https://api.netatmo.com/oauth2/authorize?"
         f"client_id={client_id}&"
-        f"redirect_uri=https://localhost&"
+        f"redirect_uri=https://chanomie.github.io/openwindows/&"
         f"scope=read_station&"
         f"state=random_string"
     )
@@ -133,8 +133,8 @@ def setup():
     print("1. Open the following URL in your browser:")
     print(f"\n{auth_url}\n")
     print("2. Log in and Authorize the application.")
-    print("3. You will be redirected to a 'localhost' URL (which might fail to load).")
-    print("4. Copy the 'code' parameter from the URL in your browser's address bar.")
+    print("3. You will be redirected to a helper page on GitHub.")
+    print("4. Copy the 'code' displayed on that page.")
     
     auth_code = input("\nEnter the Authorization Code: ")
     
@@ -144,7 +144,7 @@ def setup():
         "client_id": client_id,
         "client_secret": client_secret,
         "code": auth_code,
-        "redirect_uri": "https://localhost",
+        "redirect_uri": "https://chanomie.github.io/openwindows/",
         "scope": "read_station"
     }
     
